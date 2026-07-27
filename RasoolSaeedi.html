@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسول سعیدی | طراح و مدیر سایت وردپرسی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0d12;
+    --bg-soft:#0e1218;
+    --surface:#141a22;
+    --surface-2:#1a212b;
+    --border:rgba(255,255,255,.08);
+    --border-2:rgba(255,255,255,.14);
+    --text:#eef1f6;
+    --text-dim:#93a0b0;
+    --text-faint:#5d6979;
+    --red:#ef4056;
+    --red-2:#ff6b7d;
+    --red-dim:rgba(239,64,86,.14);
+    --blue:#4fa3e3;
+    --blue-dim:rgba(79,163,227,.14);
+    --amber:#ffb020;
+    --amber-dim:rgba(255,176,32,.14);
+    --green:#38c785;
+    --mono:'JetBrains Mono',monospace;
+    --disp:'Vazirmatn','JetBrains Mono',sans-serif;
+    --radius:18px;
+    --ease:cubic-bezier(.16,.84,.44,1);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--disp);
+    line-height:1.75;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--red);color:#fff;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ul{margin:0;padding:0;list-style:none;}
+
+  .noise{
+    position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.035;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .glow-field{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(560px circle at var(--mx,20%) var(--my,10%), rgba(239,64,86,.14), transparent 60%),
+      radial-gradient(700px circle at 85% 90%, rgba(79,163,227,.10), transparent 60%);
+    transition:background-position .2s;
+  }
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:1;}
+
+  /* ---------- Nav ---------- */
+  header.site-nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    backdrop-filter:blur(14px) saturate(140%);
+    background:rgba(10,13,18,.55);
+    border-bottom:1px solid var(--border);
+    transition:transform .4s var(--ease), background .3s;
+  }
+  header.site-nav.hide{transform:translateY(-100%);}
+  .nav-inner{max-width:1180px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;letter-spacing:.2px;}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-dim);}
+  .brand span.tag{font-family:var(--mono);font-size:.62rem;color:var(--text-faint);font-weight:500;letter-spacing:.5px;}
+  nav.links{display:flex;gap:2px;}
+  nav.links a{
+    padding:9px 15px;border-radius:99px;font-size:.86rem;color:var(--text-dim);font-weight:500;
+    transition:color .2s, background .2s;
+  }
+  nav.links a:hover{color:var(--text);background:var(--surface-2);}
+  .nav-cta{
+    display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:99px;
+    background:var(--red);color:#fff;font-size:.84rem;font-weight:700;
+    box-shadow:0 8px 24px -8px rgba(239,64,86,.6);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 28px -6px rgba(239,64,86,.7);}
+  .burger{display:none;background:none;border:1px solid var(--border-2);color:var(--text);border-radius:10px;padding:9px 11px;cursor:pointer;}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal.r-left{transform:translateX(-34px);}
+  .reveal.r-left.in{transform:translateX(0);}
+  .reveal.r-right{transform:translateX(34px);}
+  .reveal.r-right.in{transform:translateX(0);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    padding:150px 0 90px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;
+    border:1px solid var(--border-2);background:var(--surface);font-family:var(--mono);font-size:.72rem;
+    color:var(--text-dim);letter-spacing:.4px;margin-bottom:22px;
+  }
+  .eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);position:relative;}
+  .eyebrow .pulse::after{
+    content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--green);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{0%{transform:scale(.6);opacity:1;}100%{transform:scale(2.1);opacity:0;}}
+
+  h1.name{
+    font-size:clamp(2.6rem,6vw,4.6rem);font-weight:800;line-height:1.06;letter-spacing:-1px;margin:0 0 14px;
+  }
+  h1.name em{
+    font-style:normal;color:var(--red);position:relative;
+  }
+  .role-line{
+    font-family:var(--mono);font-size:clamp(1rem,2vw,1.25rem);color:var(--blue);font-weight:600;
+    display:flex;gap:10px;align-items:center;min-height:1.6em;margin-bottom:22px;
+  }
+  .role-line .caret{width:2px;height:1.1em;background:var(--blue);display:inline-block;animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  p.lede{color:var(--text-dim);font-size:1.06rem;max-width:520px;margin:0 0 34px;}
+
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:14px;font-weight:700;font-size:.94rem;
+    transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;
+  }
+  .btn-primary{background:var(--red);color:#fff;box-shadow:0 12px 30px -10px rgba(239,64,86,.65);}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px -8px rgba(239,64,86,.8);}
+  .btn-ghost{border:1px solid var(--border-2);color:var(--text);background:var(--surface);}
+  .btn-ghost:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-3px);}
+
+  .contact-chips{display:flex;flex-wrap:wrap;gap:10px;}
+  .chip{
+    display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:11px;background:var(--surface);
+    border:1px solid var(--border);font-size:.78rem;color:var(--text-dim);font-family:var(--mono);
+    transition:border-color .2s,color .2s,transform .2s;
+  }
+  .chip:hover{border-color:var(--red);color:var(--text);transform:translateY(-2px);}
+  .chip svg{width:14px;height:14px;flex:none;}
+
+  /* ---------- Browser mock (signature) ---------- */
+  .stage{position:relative;display:flex;justify-content:center;}
+  .orbit-tag{
+    position:absolute;font-family:var(--mono);font-size:.72rem;font-weight:600;padding:7px 13px;border-radius:99px;
+    background:var(--surface);border:1px solid var(--border-2);color:var(--text-dim);white-space:nowrap;
+    box-shadow:0 10px 24px -10px rgba(0,0,0,.6);
+    animation:float 6s ease-in-out infinite;opacity:0;
+  }
+  .orbit-tag.show{opacity:1;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-11px);}}
+  .ot-1{top:-6%;right:2%;animation-delay:.2s;color:var(--red-2);}
+  .ot-2{bottom:8%;left:-6%;animation-delay:1.1s;color:var(--blue);}
+  .ot-3{top:38%;left:-9%;animation-delay:2s;color:var(--amber);}
+  .ot-4{bottom:-4%;right:14%;animation-delay:1.6s;color:var(--green);}
+
+  .browser{
+    width:100%;max-width:460px;border-radius:16px;overflow:hidden;background:var(--surface);
+    border:1px solid var(--border-2);box-shadow:0 40px 80px -30px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.02);
+    transform:perspective(1200px) rotateY(-6deg) rotateX(2deg);
+    transition:transform .5s var(--ease);
+  }
+  .browser:hover{transform:perspective(1200px) rotateY(0deg) rotateX(0deg);}
+  .browser-bar{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--surface-2);border-bottom:1px solid var(--border);}
+  .b-dot{width:10px;height:10px;border-radius:50%;}
+  .b-dot.r{background:var(--red);}.b-dot.b{background:var(--blue);}.b-dot.a{background:var(--amber);}
+  .browser-url{
+    flex:1;background:var(--bg-soft);border:1px solid var(--border);border-radius:8px;padding:6px 12px;
+    font-family:var(--mono);font-size:.7rem;color:var(--text-faint);display:flex;align-items:center;gap:6px;direction:ltr;justify-content:center;
+  }
+  .browser-url svg{width:10px;height:10px;color:var(--green);}
+  .browser-body{position:relative;padding:20px;min-height:400px;background:
+     radial-gradient(500px 260px at 30% -10%, rgba(79,163,227,.08), transparent),var(--bg-soft);}
+  .skel{background:linear-gradient(90deg,var(--surface-2),rgba(255,255,255,.06),var(--surface-2));border-radius:8px;
+    opacity:0;transform:translateY(10px);animation:blockIn .6s var(--ease) forwards;}
+  @keyframes blockIn{to{opacity:1;transform:translateY(0);}}
+  .skel-nav{height:14px;width:60%;margin-bottom:22px;animation-delay:.15s;}
+  .skel-photo{
+    width:112px;height:112px;border-radius:50%;margin:0 auto 16px;overflow:hidden;
+    border:3px solid var(--red);box-shadow:0 0 0 6px var(--red-dim);animation-delay:.4s;
+    background:var(--surface-2);
+  }
+  .skel-photo img{width:100%;height:100%;object-fit:cover;}
+  .skel-title{height:16px;width:70%;margin:0 auto 10px;animation-delay:.65s;}
+  .skel-sub{height:10px;width:45%;margin:0 auto 22px;animation-delay:.8s;}
+  .skel-row{display:flex;gap:10px;justify-content:center;margin-bottom:10px;}
+  .skel-pill{height:26px;width:70px;border-radius:99px;animation-delay:1.05s;}
+  .skel-pill:nth-child(2){animation-delay:1.2s;}
+  .skel-pill:nth-child(3){animation-delay:1.35s;}
+  .skel-btn{height:38px;width:130px;border-radius:10px;margin:22px auto 0;background:linear-gradient(90deg,var(--red),var(--red-2));animation-delay:1.55s;opacity:0;}
+  .cursor-click{
+    position:absolute;width:18px;height:18px;pointer-events:none;opacity:0;
+    animation:clickmove 3.6s 1.9s var(--ease) 1 forwards;
+  }
+  .cursor-click svg{width:100%;height:100%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));}
+  .ring-pop{position:absolute;border:2px solid var(--red);border-radius:50%;width:18px;height:18px;opacity:0;}
+  @keyframes clickmove{
+    0%{opacity:0;top:70%;left:50%;}
+    5%{opacity:1;}
+    40%{top:40%;left:78%;opacity:1;}
+    55%{transform:scale(.8);}
+    60%{transform:scale(1);}
+    95%{opacity:1;}
+    100%{opacity:0;top:38%;left:80%;}
+  }
+
+  /* ---------- Stats ---------- */
+  .stats-bar{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg-soft);}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);}
+  .stat{padding:34px 20px;text-align:center;border-left:1px solid var(--border);position:relative;}
+  .stat:last-child{border-left:none;}
+  .stat .num{font-family:var(--mono);font-size:clamp(1.7rem,3vw,2.5rem);font-weight:700;color:var(--text);}
+  .stat .num .accent{color:var(--red);}
+  .stat .lbl{font-size:.82rem;color:var(--text-dim);margin-top:6px;}
+
+  /* ---------- Section shell ---------- */
+  section{padding:110px 0;position:relative;}
+  .s-head{margin-bottom:52px;max-width:640px;}
+  .s-eyebrow{font-family:var(--mono);font-size:.78rem;color:var(--red);font-weight:600;letter-spacing:.5px;display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .s-eyebrow::before{content:'';width:26px;height:1px;background:var(--red);}
+  .s-title{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.5px;}
+  .s-desc{color:var(--text-dim);margin-top:12px;font-size:1rem;}
+
+  /* ---------- About + services ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+  .about-copy p{color:var(--text-dim);margin:0 0 18px;}
+  .about-copy strong{color:var(--text);font-weight:700;}
+  blockquote.pull{
+    margin:28px 0 0;padding:20px 22px;border-right:3px solid var(--red);background:var(--surface);
+    border-radius:0 12px 12px 0;font-size:.98rem;color:var(--text);
+  }
+  .service-list{display:flex;flex-direction:column;gap:10px;}
+  .service-item{
+    display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;background:var(--surface);
+    border:1px solid var(--border);transition:border-color .25s,transform .25s,background .25s;
+  }
+  .service-item:hover{border-color:var(--blue);transform:translateX(-6px);background:var(--surface-2);}
+  .service-item .ic{
+    flex:none;width:38px;height:38px;border-radius:10px;background:var(--red-dim);display:flex;align-items:center;justify-content:center;color:var(--red);
+  }
+  .service-item .ic svg{width:18px;height:18px;}
+  .service-item span{font-size:.92rem;font-weight:500;}
+
+  /* ---------- Skills ---------- */
+  .skills-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;}
+  .skill-row{margin-bottom:20px;}
+  .skill-top{display:flex;justify-content:space-between;margin-bottom:8px;font-size:.88rem;}
+  .skill-top .name{font-weight:600;}
+  .skill-top .pct{font-family:var(--mono);color:var(--text-dim);}
+  .bar-track{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;position:relative;}
+  .bar-fill{height:100%;border-radius:99px;width:0;background:linear-gradient(90deg,var(--red),var(--blue));transition:width 1.3s var(--ease);}
+  .learning-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;height:fit-content;
+  }
+  .learning-card h4{margin:0 0 6px;font-size:1.05rem;}
+  .learning-card p{color:var(--text-dim);font-size:.88rem;margin:0 0 22px;}
+  .bar-fill.stripe{
+    background:repeating-linear-gradient(45deg,var(--amber) 0 10px, rgba(255,176,32,.55) 10px 20px);
+    background-size:28px 28px;animation:stripes 1.4s linear infinite;
+  }
+  @keyframes stripes{to{background-position:28px 0;}}
+  .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;}
+  .badge{font-family:var(--mono);font-size:.68rem;padding:5px 10px;border-radius:8px;background:var(--surface-2);color:var(--text-dim);border:1px solid var(--border);}
+
+  /* ---------- Timeline ---------- */
+  .timeline{position:relative;padding-right:2px;}
+  .timeline::before{
+    content:'';position:absolute;right:7px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(var(--red),var(--blue));
+  }
+  .t-item{position:relative;padding-right:34px;padding-bottom:36px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-dot{position:absolute;right:0;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--red);}
+  .t-item.current .t-dot{border-color:var(--green);box-shadow:0 0 0 4px rgba(56,199,133,.18);}
+  .t-card{
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:baseline;
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 22px;
+    transition:border-color .25s, transform .25s;
+  }
+  .t-card:hover{border-color:var(--blue);transform:translateX(-4px);}
+  .t-main .co{font-weight:700;font-size:1.02rem;}
+  .t-main .role{color:var(--text-dim);font-size:.86rem;margin-top:4px;}
+  .t-year{font-family:var(--mono);font-size:.78rem;color:var(--text-faint);white-space:nowrap;}
+  .t-item.current .t-year{color:var(--green);}
+
+  /* ---------- Portfolio ---------- */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .proj-card{
+    border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--border);
+    transition:transform .35s var(--ease), border-color .35s;
+  }
+  .proj-card:hover{transform:translateY(-8px);border-color:var(--blue);}
+  .proj-top{padding:10px 12px;display:flex;gap:6px;background:var(--surface-2);border-bottom:1px solid var(--border);}
+  .proj-top span{width:8px;height:8px;border-radius:50%;background:var(--border-2);}
+  .proj-visual{
+    height:150px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
+    background:var(--bg-soft);
+  }
+  .proj-visual::before{
+    content:attr(data-initial);font-family:var(--mono);font-weight:700;font-size:2.6rem;color:var(--pc,var(--red));opacity:.18;
+  }
+  .proj-visual .beam{
+    position:absolute;inset:-40% -10%;background:linear-gradient(120deg,transparent 40%, rgba(255,255,255,.06) 50%, transparent 60%);
+    transform:translateX(-100%);transition:transform .7s;
+  }
+  .proj-card:hover .beam{transform:translateX(100%);}
+  .proj-info{padding:16px 18px 20px;}
+  .proj-info .pname{font-weight:700;font-size:.98rem;}
+  .proj-info .pdomain{font-family:var(--mono);font-size:.76rem;color:var(--text-faint);margin-top:5px;direction:ltr;text-align:right;}
+  .proj-info .pdesc{color:var(--text-dim);font-size:.82rem;margin-top:8px;}
+
+  /* ---------- Graphic gallery ---------- */
+  .grid-6{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .g-card{
+    border-radius:14px;border:1px solid var(--border);background:var(--surface);padding:26px 16px;text-align:center;
+    transition:transform .3s var(--ease), border-color .3s;
+  }
+  .g-card:hover{transform:translateY(-6px) scale(1.02);border-color:var(--amber);}
+  .g-card .gic{width:44px;height:44px;margin:0 auto 14px;color:var(--amber);}
+  .g-card .gname{font-size:.86rem;font-weight:600;}
+
+  /* ---------- Quote banner ---------- */
+  .quote-banner{
+    background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  }
+  .qb-inner{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap;padding:52px 0;}
+  .qb-text{max-width:640px;font-size:1.15rem;font-weight:600;line-height:1.9;}
+  .qb-text .mark{color:var(--red);font-family:var(--mono);}
+  .qb-badges{display:flex;flex-direction:column;gap:14px;}
+  .qb-badge{display:flex;align-items:center;gap:10px;font-size:.86rem;color:var(--text-dim);}
+  .qb-badge svg{width:18px;height:18px;color:var(--green);flex:none;}
+
+  /* ---------- Contact / footer ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .contact-cta h2{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:800;margin:0 0 16px;}
+  .contact-cta p{color:var(--text-dim);max-width:460px;}
+  .contact-cards{display:flex;flex-direction:column;gap:12px;}
+  .c-card{
+    display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;background:var(--surface);
+    border:1px solid var(--border);transition:border-color .25s, transform .25s;
+  }
+  .c-card:hover{border-color:var(--red);transform:translateX(-5px);}
+  .c-card .ic{width:38px;height:38px;border-radius:10px;background:var(--blue-dim);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none;}
+  .c-card .ic svg{width:17px;height:17px;}
+  .c-card .lbl{font-size:.72rem;color:var(--text-faint);font-family:var(--mono);}
+  .c-card .val{font-weight:600;font-size:.92rem;margin-top:2px;direction:ltr;text-align:right;}
+
+  footer{padding:34px 0;border-top:1px solid var(--border);}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  .foot-inner .fbrand{font-weight:700;color:var(--text-dim);font-size:.86rem;}
+  .foot-social{display:flex;gap:10px;}
+  .foot-social a{
+    width:38px;height:38px;border-radius:10px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+    color:var(--text-dim);transition:color .2s, border-color .2s, transform .2s;
+  }
+  .foot-social a:hover{color:var(--red);border-color:var(--red);transform:translateY(-3px);}
+  .foot-social svg{width:16px;height:16px;}
+
+  /* ---------- Floating dock ---------- */
+  .dock{position:fixed;bottom:26px;left:26px;z-index:60;display:flex;flex-direction:column;gap:10px;}
+  .dock a, .dock button{
+    width:48px;height:48px;border-radius:50%;background:var(--surface);border:1px solid var(--border-2);
+    display:flex;align-items:center;justify-content:center;color:var(--text);cursor:pointer;
+    box-shadow:0 10px 24px -8px rgba(0,0,0,.6);transition:transform .25s, background .25s, color .25s;
+  }
+  .dock a:hover, .dock button:hover{background:var(--red);color:#fff;transform:translateY(-3px) scale(1.05);}
+  .dock svg{width:19px;height:19px;}
+  #toTop{opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s, transform .3s;}
+  #toTop.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+
+  @media(max-width:980px){
+    .hero-grid,.about-grid,.skills-wrap,.contact-grid{grid-template-columns:1fr;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(2){border-left:none;}
+    .grid-3{grid-template-columns:repeat(2,1fr);}
+    .grid-6{grid-template-columns:repeat(2,1fr);}
+    nav.links{display:none;}
+    .burger{display:flex;}
+    .stage{order:-1;}
+  }
+  @media(max-width:560px){
+    .grid-3,.grid-6{grid-template-columns:1fr 1fr;}
+    .stats-grid{grid-template-columns:repeat(2,1fr);}
+    .qb-inner{flex-direction:column;align-items:flex-start;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+<div class="glow-field" id="glowField"></div>
+
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>رسول سعیدی <span class="tag">/ WP-DEV</span></div>
+    <nav class="links">
+      <a href="#about">درباره</a>
+      <a href="#services">خدمات</a>
+      <a href="#skills">مهارت‌ها</a>
+      <a href="#experience">تجربه</a>
+      <a href="#portfolio">نمونه‌کار</a>
+      <a href="#contact">تماس</a>
+    </nav>
+    <a href="#contact" class="nav-cta">شروع همکاری</a>
+    <button class="burger" id="burger" aria-label="منو">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="pulse"></span> در دسترس برای پروژه‌های جدید — البرز، کرج</div>
+      <h1 class="name">رسول سعیدی<br>طراح سایت <em>وردپرسی</em></h1>
+      <div class="role-line"><span id="typeTarget"></span><span class="caret"></span></div>
+      <p class="lede">بیش از ۳ سال است سایت‌های فروشگاهی و شرکتی می‌سازم؛ از پیاده‌سازی طرح در المنتور تا راه‌اندازی ووکامرس و رفع مشکلات فنی، تا زمانی که سایت شما دقیقاً همان‌طور کار کند که کسب‌وکارتان نیاز دارد.</p>
+      <div class="hero-actions">
+        <a href="#portfolio" class="btn btn-primary">مشاهده نمونه‌کارها</a>
+        <a href="mailto:RasoolSaeediOffice@gmail.com" class="btn btn-ghost">ارسال ایمیل</a>
+      </div>
+      <div class="contact-chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>09015409300</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg>RasoolSaeedi.ir</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>rasooloriginal</span>
+      </div>
+    </div>
+
+    <div class="stage">
+      <span class="orbit-tag ot-1" data-show>WordPress</span>
+      <span class="orbit-tag ot-2" data-show>Elementor</span>
+      <span class="orbit-tag ot-3" data-show>WooCommerce</span>
+      <span class="orbit-tag ot-4" data-show>SEO</span>
+
+      <div class="browser">
+        <div class="browser-bar">
+          <span class="b-dot r"></span><span class="b-dot b"></span><span class="b-dot a"></span>
+          <div class="browser-url">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            rasoolsaeedi.ir
+          </div>
+        </div>
+        <div class="browser-body">
+          <div class="skel skel-nav"></div>
+          <div class="skel skel-photo"><img src="{{AVATAR_SRC}}" alt="رسول سعیدی"></div>
+          <div class="skel skel-title"></div>
+          <div class="skel skel-sub"></div>
+          <div class="skel-row">
+            <div class="skel skel-pill"></div><div class="skel skel-pill"></div><div class="skel skel-pill"></div>
+          </div>
+          <div class="skel skel-btn"></div>
+
+          <div class="cursor-click">
+            <svg viewBox="0 0 24 24" fill="#fff" stroke="#111" stroke-width="1"><path d="M4 2l14 6-5.5 2L10 16z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-bar" style="padding:0;">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><div class="num" data-count="3" data-suffix="+"><span class="accent">0</span></div><div class="lbl">سال تجربه در طراحی و مدیریت سایت</div></div>
+      <div class="stat"><div class="num" data-count="9"><span class="accent">0</span></div><div class="lbl">پروژه انجام‌شده و موفق</div></div>
+      <div class="stat"><div class="num" data-count="8"><span class="accent">0</span></div><div class="lbl">مهارت تخصصی در حوزه طراحی و وب</div></div>
+      <div class="stat"><div class="num" data-count="100" data-suffix="%"><span class="accent">0</span></div><div class="lbl">تعهد و کیفیت، تحویل به‌موقع پروژه‌ها</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT + SERVICES -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal r-right">
+      <div class="s-eyebrow">درباره من</div>
+      <h2 class="s-title">سایتی می‌سازم که هم زیبا باشد، هم برای کسب‌وکار شما نتیجه بدهد</h2>
+      <div class="about-copy" style="margin-top:24px;">
+        <p>طراح و مدیر سایت وردپرسی هستم؛ بیش از <strong>۳ سال</strong> است در طراحی، راه‌اندازی و مدیریت وب‌سایت‌های فروشگاهی، شرکتی و شخصی فعالیت می‌کنم.</p>
+        <p>تجربه‌ی کار با <strong>وردپرس</strong>، <strong>ووکامرس</strong> و <strong>المنتور</strong> را دارم و در مدیریت محتوا، بروزرسانی سایت و رفع مشکلات رایج عملکرد وب‌سایت فعالیت کرده‌ام.</p>
+        <p>علاقه‌مند به طراحی سایت‌های مدرن، سریع و کاربرپسند هستم و همواره تلاش می‌کنم پروژه‌ها را با کیفیت، نظم و دقت به پایان برسانم.</p>
+      </div>
+      <blockquote class="pull"><span class="mark">// </span>هدف من طراحی سایت‌هایی است که نه‌تنها زیبا و کاربرپسند باشند، بلکه برای کسب‌وکار شما ارزش واقعی ایجاد کنند.</blockquote>
+    </div>
+
+    <div id="services" class="reveal r-left">
+      <div class="s-eyebrow">خدمات من</div>
+      <h3 style="font-size:1.3rem;font-weight:700;margin:0 0 22px;">در این زمینه‌ها کنارتان هستم</h3>
+      <div class="service-list">
+        <div class="service-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span><span>طراحی سایت وردپرسی</span></div>
+        <div class="service-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span><span>طراحی فروشگاه اینترنتی (ووکامرس)</span></div>
+        <div class="service-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.4 2.6"/><path d="M21 3v6h-6"/></svg></span><span>مدیریت و بروزرسانی وب‌سایت</span></div>
+        <div class="service-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span>طراحی صفحات با المنتور</span></div>
+        <div class="service-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-9a4 4 0 0 0 0 8h1"/><circle cx="18" cy="17" r="3"/><circle cx="6" cy="7" r="3"/></svg></span><span>مدیریت محصولات و محتوا</span></div>
+        <div class="service-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></span><span>رفع مشکلات فنی سایت</span></div>
+        <div class="service-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></span><span>طراحی بنر و گرافیک وب</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--bg-soft);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <div class="s-eyebrow">مهارت‌ها</div>
+      <h2 class="s-title">ابزارهایی که هر روز با آن‌ها کار می‌کنم</h2>
+    </div>
+    <div class="skills-wrap">
+      <div class="reveal r-right" id="skillList">
+        <div class="skill-row" data-pct="95"><div class="skill-top"><span class="name">WordPress</span><span class="pct">0%</span></div><div class="bar-track"><div class="bar-fill"></div></div></div>
+        <div class="skill-row" data-pct="95"><div class="skill-top"><span class="name">Elementor</span><span class="pct">0%</span></div><div class="bar-track"><div class="bar-fill"></div></div></div>
+        <div class="skill-row" data-pct="90"><div class="skill-top"><span class="name">WooCommerce</span><span class="pct">0%</span></div><div class="bar-track"><div class="bar-fill"></div></div></div>
+        <div class="skill-row" data-pct="85"><div class="skill-top"><span class="name">HTML</span><span class="pct">0%</span></div><div class="bar-track"><div class="bar-fill"></div></div></div>
+        <div class="skill-row" data-pct="85"><div class="skill-top"><span class="name">CSS</span><span class="pct">0%</span></div><div class="bar-track"><div class="bar-fill"></div></div></div>
+        <div class="skill-row" data-pct="80"><div class="skill-top"><span class="name">SEO</span><span class="pct">0%</span></div><div class="bar-track"><div class="bar-fill"></div></div></div>
+        <div class="skill-row" data-pct="90"><div class="skill-top"><span class="name">Photoshop</span><span class="pct">0%</span></div><div class="bar-track"><div class="bar-fill"></div></div></div>
+        <div class="skill-row" data-pct="70"><div class="skill-top"><span class="name">Figma</span><span class="pct">0%</span></div><div class="bar-track"><div class="bar-fill"></div></div></div>
+      </div>
+
+      <div class="reveal r-left">
+        <div class="learning-card">
+          <h4>در حال یادگیری</h4>
+          <p>همیشه در حال یاد گرفتن چیز تازه‌ای هستم تا خدمات بهتری ارائه بدهم.</p>
+          <div class="skill-row" data-pct="40" style="margin-bottom:0;">
+            <div class="skill-top"><span class="name">Python</span><span class="pct">0%</span></div>
+            <div class="bar-track"><div class="bar-fill stripe"></div></div>
+          </div>
+          <div class="badge-row">
+            <span class="badge">#automation</span><span class="badge">#scripting</span><span class="badge">#data</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <div class="s-eyebrow">تجربه کاری</div>
+      <h2 class="s-title">مسیر همکاری با کسب‌وکارهای مختلف</h2>
+      <p class="s-desc">۹ پروژه، از فروشگاه‌های اینترنتی تا سایت‌های شخصی و شرکتی.</p>
+    </div>
+    <div class="timeline reveal" id="timeline">
+      <div class="t-item current">
+        <span class="t-dot"></span>
+        <div class="t-card"><div class="t-main"><div class="co">پرهام درب</div><div class="role">طراحی سایت شرکتی و فروشگاهی</div></div><div class="t-year">۱۴۰۳ – اکنون</div></div>
+      </div>
+      <div class="t-item">
+        <span class="t-dot"></span>
+        <div class="t-card"><div class="t-main"><div class="co">مجاز مرکزی</div><div class="role">طراحی سایت خدماتی و ثبت سفارش آنلاین</div></div><div class="t-year">۱۴۰۳ – ۱۴۰۳</div></div>
+      </div>
+      <div class="t-item">
+        <span class="t-dot"></span>
+        <div class="t-card"><div class="t-main"><div class="co">کمپینو گالری</div><div class="role">طراحی فروشگاه اینترنتی محصولات آرایشی و بهداشتی</div></div><div class="t-year">۱۴۰۲ – ۱۴۰۳</div></div>
+      </div>
+      <div class="t-item">
+        <span class="t-dot"></span>
+        <div class="t-card"><div class="t-main"><div class="co">نمای صنعت</div><div class="role">طراحی سایت شرکتی و مدیریت محتوا</div></div><div class="t-year">۱۴۰۲ – ۱۴۰۲</div></div>
+      </div>
+      <div class="t-item">
+        <span class="t-dot"></span>
+        <div class="t-card"><div class="t-main"><div class="co">توس کاور</div><div class="role">راه‌اندازی و مدیریت فروشگاه اینترنتی</div></div><div class="t-year">۱۴۰۱ – ۱۴۰۲</div></div>
+      </div>
+      <div class="t-item">
+        <span class="t-dot"></span>
+        <div class="t-card"><div class="t-main"><div class="co">روکش مرکزی بیاتی</div><div class="role">طراحی فروشگاه اینترنتی و مدیریت سایت</div></div><div class="t-year">۱۴۰۱ – ۱۴۰۱</div></div>
+      </div>
+      <div class="t-item">
+        <span class="t-dot"></span>
+        <div class="t-card"><div class="t-main"><div class="co">دکتر مهدی اصلانی</div><div class="role">طراحی و مدیریت سایت شخصی و سیستم نوبت‌دهی</div></div><div class="t-year">۱۴۰۰ – ۱۴۰۱</div></div>
+      </div>
+      <div class="t-item">
+        <span class="t-dot"></span>
+        <div class="t-card"><div class="t-main"><div class="co">توحید کارت</div><div class="role">طراحی و مدیریت وب‌سایت خدمات پرداخت</div></div><div class="t-year">۱۳۹۹ – ۱۴۰۰</div></div>
+      </div>
+      <div class="t-item">
+        <span class="t-dot"></span>
+        <div class="t-card"><div class="t-main"><div class="co">تی مارکت</div><div class="role">طراحی، مدیریت و بروزرسانی فروشگاه اینترنتی</div></div><div class="t-year">۱۳۹۹ – اکنون</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" style="background:var(--bg-soft);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="wrap">
+    <div class="s-head reveal">
+      <div class="s-eyebrow">نمونه کارهای طراحی سایت</div>
+      <h2 class="s-title">سایت‌هایی که ساخته و مدیریت کرده‌ام</h2>
+    </div>
+    <div class="grid-3" id="portfolioGrid">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- GRAPHIC GALLERY -->
+<section>
+  <div class="wrap">
+    <div class="s-head reveal">
+      <div class="s-eyebrow">نمونه کارهای گرافیکی</div>
+      <h2 class="s-title">طراحی بنر، پوستر و محتوای شبکه‌های اجتماعی</h2>
+    </div>
+    <div class="grid-6 reveal">
+      <div class="g-card"><svg class="gic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 11h4M6 14h2"/></svg><div class="gname">بنر تبلیغاتی</div></div>
+      <div class="g-card"><svg class="gic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3h18v18H3z"/><path d="M3 15l5-5 4 4 5-6 4 5"/></svg><div class="gname">بنر فروشگاهی</div></div>
+      <div class="g-card"><svg class="gic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M3 8h18M8 21h8"/></svg><div class="gname">اسلایدر سایت</div></div>
+      <div class="g-card"><svg class="gic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><div class="gname">پوستر اطلاع‌رسانی</div></div>
+      <div class="g-card"><svg class="gic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.2"/><circle cx="16.6" cy="7.4" r="0.6" fill="currentColor"/></svg><div class="gname">کاور اینستاگرام</div></div>
+      <div class="g-card"><svg class="gic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/></svg><div class="gname">استوری اینستاگرام</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-banner" style="padding:0;">
+  <div class="wrap qb-inner reveal">
+    <div class="qb-text"><span class="mark">“</span>هدف من طراحی سایت‌هایی است که نه‌تنها زیبا و کاربرپسند باشند، بلکه برای کسب‌وکار شما ارزش واقعی ایجاد کنند.<span class="mark">”</span></div>
+    <div class="qb-badges">
+      <div class="qb-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>تحویل به‌موقع</div>
+      <div class="qb-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>پشتیبانی و همراهی</div>
+      <div class="qb-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17l-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z"/></svg>کیفیت و دقت بالا</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-cta reveal r-right">
+      <div class="s-eyebrow">تماس با من</div>
+      <h2>پروژه‌ی بعدی‌تان را از کجا شروع کنیم؟</h2>
+      <p>چه یک فروشگاه اینترنتی تازه می‌خواهید بسازید، چه سایت فعلی‌تان نیاز به بازطراحی یا رفع مشکل دارد؛ برایم پیام بفرستید تا در سریع‌ترین زمان پاسخ بدهم.</p>
+      <div class="hero-actions" style="margin-top:26px;">
+        <a href="mailto:RasoolSaeediOffice@gmail.com" class="btn btn-primary">ارسال ایمیل</a>
+        <a href="tel:09015409300" class="btn btn-ghost">تماس تلفنی</a>
+      </div>
+    </div>
+    <div class="contact-cards reveal r-left">
+      <div class="c-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><div class="lbl">موقعیت</div><div class="val" style="direction:rtl;">البرز، کرج</div></div></div>
+      <div class="c-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><div><div class="lbl">تلفن</div><div class="val">09015409300</div></div></div>
+      <div class="c-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><div class="lbl">ایمیل</div><div class="val">RasoolSaeediOffice@gmail.com</div></div></div>
+      <div class="c-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></span><div><div class="lbl">وب‌سایت</div><div class="val">RasoolSaeedi.ir</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="fbrand">© ۱۴۰۵ رسول سعیدی — طراح و مدیر سایت وردپرسی</div>
+    <div class="foot-social">
+      <a href="https://github.com/rasooloriginal" target="_blank" rel="noopener" aria-label="گیت‌هاب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+      <a href="https://instagram.com/djakoweb" target="_blank" rel="noopener" aria-label="اینستاگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+      <a href="mailto:RasoolSaeediOffice@gmail.com" aria-label="ایمیل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a href="tel:09015409300" aria-label="تماس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+  <a href="mailto:RasoolSaeediOffice@gmail.com" aria-label="ایمیل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+  <button id="toTop" aria-label="بازگشت به بالا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+</div>
+
+<script>
+(function(){
+  // Typewriter
+  const roles = ["طراح وردپرس", "توسعه‌دهنده المنتور", "مدیر فروشگاه اینترنتی", "متخصص ووکامرس"];
+  const target = document.getElementById('typeTarget');
+  let ri=0, ci=0, deleting=false;
+  function tick(){
+    const word = roles[ri];
+    if(!deleting){
+      ci++; target.textContent = word.slice(0,ci);
+      if(ci===word.length){ deleting=true; setTimeout(tick,1400); return; }
+    } else {
+      ci--; target.textContent = word.slice(0,ci);
+      if(ci===0){ deleting=false; ri=(ri+1)%roles.length; }
+    }
+    setTimeout(tick, deleting?38:75);
+  }
+  tick();
+
+  // Nav hide on scroll
+  const nav = document.getElementById('siteNav');
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', ()=>{
+    const y = window.scrollY;
+    if(y>140 && y>lastY){ nav.classList.add('hide'); } else { nav.classList.remove('hide'); }
+    lastY = y;
+    document.getElementById('toTop').classList.toggle('show', y>700);
+  });
+
+  // Ambient glow follow
+  const glow = document.getElementById('glowField');
+  window.addEventListener('mousemove', (e)=>{
+    glow.style.setProperty('--mx', (e.clientX/window.innerWidth*100)+'%');
+    glow.style.setProperty('--my', (e.clientY/window.innerHeight*100)+'%');
+  }, {passive:true});
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); } });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Orbit tags show once hero is visible
+  setTimeout(()=>{ document.querySelectorAll('.orbit-tag').forEach(t=>t.classList.add('show')); }, 1900);
+
+  // Counters
+  const counted = new Set();
+  const cio = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting && !counted.has(en.target)){
+        counted.add(en.target);
+        const el = en.target.querySelector('.accent');
+        const end = parseInt(en.target.dataset.count,10);
+        const suffix = en.target.dataset.suffix||'';
+        let cur = 0;
+        const dur = 1400, start = performance.now();
+        function step(now){
+          const p = Math.min(1,(now-start)/dur);
+          const eased = 1-Math.pow(1-p,3);
+          cur = Math.round(end*eased);
+          el.textContent = cur+suffix;
+          if(p<1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+    });
+  }, {threshold:.4});
+  document.querySelectorAll('.stat .num').forEach(el=>cio.observe(el));
+
+  // Skill bars
+  const sio = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){
+        const rows = en.target.matches('.skill-row') ? [en.target] : en.target.querySelectorAll('.skill-row');
+        rows.forEach(row=>{
+          const pct = row.dataset.pct;
+          const fill = row.querySelector('.bar-fill');
+          const label = row.querySelector('.pct');
+          fill.style.width = pct+'%';
+          let cur=0; const dur=1200, start=performance.now();
+          function step(now){
+            const p = Math.min(1,(now-start)/dur);
+            cur = Math.round(pct*p);
+            label.textContent = cur+'%';
+            if(p<1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+        sio.unobserve(en.target);
+      }
+    });
+  }, {threshold:.3});
+  document.querySelectorAll('#skillList, .learning-card .skill-row').forEach(el=>sio.observe(el));
+
+  // Timeline stagger reveal
+  document.querySelectorAll('.t-item').forEach((el,i)=>{
+    el.style.opacity=0; el.style.transform='translateX(24px)';
+    el.style.transition='opacity .6s ease, transform .6s ease';
+    el.style.transitionDelay=(i*0.06)+'s';
+  });
+  const tio = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      if(en.isIntersecting){ en.target.style.opacity=1; en.target.style.transform='translateX(0)'; tio.unobserve(en.target); }
+    });
+  }, {threshold:.2});
+  document.querySelectorAll('.t-item').forEach(el=>tio.observe(el));
+
+  // Portfolio data
+  const projects = [
+    {name:"تی مارکت", domain:"tmarket.ir", desc:"فروشگاه اینترنتی چندمنظوره", init:"T", color:"var(--red)"},
+    {name:"توحید کارت", domain:"tohidcard.ir", desc:"خدمات پرداخت آنلاین", init:"T", color:"var(--blue)"},
+    {name:"دکتر مهدی اصلانی", domain:"draslani.com", desc:"سایت شخصی و نوبت‌دهی", init:"D", color:"var(--amber)"},
+    {name:"روکش مرکزی بیاتی", domain:"bayati-cover.ir", desc:"فروشگاه لوازم خودرو", init:"B", color:"var(--green)"},
+    {name:"توس کاور", domain:"tooscover.ir", desc:"فروشگاه اینترنتی روکش", init:"T", color:"var(--red)"},
+    {name:"نمای صنعت", domain:"namayesanat.com", desc:"سایت شرکتی صنعتی", init:"N", color:"var(--blue)"},
+    {name:"کمپینو گالری", domain:"campinogallery.com", desc:"محصولات آرایشی و بهداشتی", init:"K", color:"var(--amber)"},
+    {name:"مجاز مرکزی", domain:"mojazmarkazi.ir", desc:"ثبت سفارش خدماتی آنلاین", init:"M", color:"var(--green)"},
+    {name:"پرهام درب", domain:"parhamdoor.com", desc:"سایت شرکتی و فروشگاهی", init:"P", color:"var(--red)"}
+  ];
+  const grid = document.getElementById('portfolioGrid');
+  grid.innerHTML = projects.map(p=>`
+    <a class="proj-card reveal" href="https://${p.domain}" target="_blank" rel="noopener">
+      <div class="proj-top"><span></span><span></span><span></span></div>
+      <div class="proj-visual" data-initial="${p.init}" style="--pc:${p.color}"><div class="beam"></div></div>
+      <div class="proj-info">
+        <div class="pname">${p.name}</div>
+        <div class="pdomain">${p.domain}</div>
+        <div class="pdesc">${p.desc}</div>
+      </div>
+    </a>`).join('');
+  grid.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Burger toggle (mobile simple)
+  document.getElementById('burger').addEventListener('click', ()=>{
+    const links = document.querySelector('nav.links');
+    const open = links.style.display === 'flex';
+    links.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:fixed;top:66px;left:16px;right:16px;background:var(--surface);border:1px solid var(--border-2);border-radius:14px;padding:10px;z-index:80;';
+  });
+
+  document.getElementById('toTop').addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+})();
+</script>
+</body>
+</html>
